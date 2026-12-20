@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Token warna: terang (default) dan gelap (kelas .dark di <html>) */
+:root {
+  --bg: #f2f4f1;
+  --surface: #ffffff;
+  --ink: #14212b;
+  --muted: #55656d;
+  --line: #d3dad5;
+  --control: #6b7b83; /* batas kontrol UI, kontras >= 3:1 (WCAG 1.4.11) */
+  --accent: #1e6b63;
+  --accent-ink: #ffffff;
+  --mark: #f1d98a;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1a22;
+  --surface: #16242e;
+  --ink: #e6ecea;
+  --muted: #9fb0b6;
+  --line: #2a3a45;
+  --control: #6f838c;
+  --accent: #6cc0b4;
+  --accent-ink: #0f1a22;
+  --mark: #5b4a12;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-mark: var(--mark);
+  /* Public Sans tidak punya huruf Arab, sehingga otomatis jatuh ke Amiri */
+  --font-sans: var(--font-ui), var(--font-amiri), system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  /* Teks Arab: font naskh, jarak baris longgar agar harakat tidak bertabrakan */
+  :lang(ar) {
+    font-family: var(--font-arabic);
+    line-height: 2;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--mark);
+    color: var(--ink);
+  }
+  mark {
+    background: var(--mark);
+    color: inherit;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pembaca: ukuran teks diatur lewat variabel --reader-size (ReaderControls) */
+.reader {
+  font-size: var(--reader-size, 1.4rem);
+}
+
+/* Kutipan ayat: garis bawah putus-putus (bukan hanya warna) + latar tipis, plus lencana rujukan */
+.quran {
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  border-bottom: 2px dotted var(--accent);
+  border-radius: 3px;
+}
+.quran-ref {
+  margin-inline: 0.35em;
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.55em;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-decoration: none;
+}
+.quran-ref:hover { background: var(--accent); color: var(--accent-ink); }
